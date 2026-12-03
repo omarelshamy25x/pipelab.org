@@ -13,7 +13,7 @@ howto_steps:
   - name: Restart the IDE
     text: Restart IntelliJ IDEA, PyCharm, WebStorm, GoLand, or the JetBrains IDE you use so the updated MCP config loads.
   - name: Verify coverage
-    text: Run pipelock discover or pipelock verify-install to confirm the wrapped MCP path is active.
+    text: Run pipelock discover. A correctly wrapped JetBrains server shows as unconfirmed, and discover exits 1 while any server is unconfirmed, because a config file shows what is configured, not what the IDE actually launched. See the pipelock discover reference (https://github.com/pipelab-org/pipelock/blob/main/docs/cli/discover.md) for details.
 faq:
   - q: "What does Pipelock's JetBrains integration do?"
     a: "Pipelock wraps Junie MCP server configurations in ~/.junie/mcp/mcp.json through its MCP proxy. Every tool call, tool response, and tool description is scanned bidirectionally for credential leaks ({{stat:dlp_patterns}} DLP patterns), prompt injection (response-scanning patterns with 6-pass normalization), and tool poisoning (full-schema inspection). Works with IntelliJ IDEA, PyCharm, WebStorm, GoLand, and any JetBrains IDE that uses Junie."

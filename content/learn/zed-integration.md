@@ -167,13 +167,13 @@ The credential never reaches the filesystem MCP server and the file is never wri
 
 ```bash
 $ pipelock discover
-zed                  1 server,  1 protected
-zed-preview          1 server,  0 protected   <-- channel missed during install
+zed                  1 server,  1 unconfirmed
+zed-preview          1 server,  1 unprotected   <-- channel missed during install
 zed-flatpak          0 servers
 zed-preview-flatpak  0 servers
 ```
 
-Use `pipelock discover --json` for a machine-readable report.
+A wrapped server shows as `unconfirmed`, not protected, and `discover` exits `1` while any server is unconfirmed or unprotected. The lines above show the idea, and the exact wording of your report may differ. Use `pipelock discover --json` for a machine-readable report.
 
 ## Limitations
 
