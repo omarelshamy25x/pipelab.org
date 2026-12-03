@@ -13,7 +13,7 @@ howto_steps:
   - name: Restart Zed
     text: Restart Zed so the updated settings.json loads and the wrapped servers spawn through pipelock.
   - name: Verify coverage
-    text: Run pipelock discover to confirm every Zed channel reports protected servers.
+    text: Run pipelock discover. A correctly wrapped Zed server shows as unconfirmed, and discover exits 1 while any server is unconfirmed, because a config file shows what is configured, not what Zed actually launched. See the pipelock discover reference (https://github.com/pipelab-org/pipelock/blob/main/docs/cli/discover.md) for details.
 faq:
   - q: "What does Pipelock's Zed integration do?"
     a: "Pipelock wraps every entry under context_servers in Zed's settings.json so that the spawned command is pipelock instead of the original MCP server. Every tool call, tool response, tool description, and tool-list payload is scanned bidirectionally for credential leaks (full default DLP pattern set), prompt injection (6-pass normalization), and tool poisoning. The original command, args, and env are stashed in a _pipelock metadata block for clean removal."
@@ -57,7 +57,7 @@ pipelock zed install
 # Restart Zed
 ```
 
-Verify with `pipelock discover`: the report should show every Zed channel with all servers tagged as protected.
+Verify with `pipelock discover`: the report should show every wrapped server on each Zed channel as `unconfirmed`, and `discover` exits `1` while any server is unconfirmed. Since Pipelock v3.8, a wrapper found in a config file is not counted as protected, because a config file shows what is configured, not what Zed actually launched. See the [discover reference](https://github.com/pipelab-org/pipelock/blob/main/docs/cli/discover.md) for details.
 
 ## What Gets Scanned
 

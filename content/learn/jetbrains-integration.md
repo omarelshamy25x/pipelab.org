@@ -57,7 +57,7 @@ pipelock jetbrains install
 # Restart your JetBrains IDE
 ```
 
-Verify protection with `pipelock discover`.
+Verify with `pipelock discover`. A correctly wrapped server shows as `unconfirmed`, and `discover` exits `1` while any server is unconfirmed. Since Pipelock v3.8, a wrapper found in a config file is not counted as protected, because a config file shows what is configured, not what the IDE actually launched. See the [discover reference](https://github.com/pipelab-org/pipelock/blob/main/docs/cli/discover.md) for details.
 
 ## What Gets Scanned
 
